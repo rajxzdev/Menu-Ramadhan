@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Ramadhan 🌙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+            background: #062a15;
+        }
+
+        /* === ANIMATED BACKGROUND === */
+        .bg-layer {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(34,139,34,0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(0,100,0,0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(10,60,30,0.5) 0%, transparent 70%),
+                linear-gradient(180deg, #041f10 0%, #0a3d1f 30%, #0d4a28 60%, #062a15 100%);
+        }
+
+        .bg-mosque {
+            position: fixed;
+            bottom: 0; left: 0;
+            width: 100%; height: 200px;
+            z-index: 0;
+            opacity: 0.06;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 200'%3E%3Cpath d='M0 200 L0 120 Q50 80 100 120 L100 80 Q150 30 200 80 L200 120 Q250 80 300 120 L300 100 Q350 20 400 100 L400 120 Q450 80 500 120 L500 80 Q550 30 600 80 L600 120 Q650 80 700 120 L700 100 Q750 60 800 100 L800 200Z' fill='%23ffd700'/%3E%3C/svg%3E") repeat-x bottom;
+            background-size: 800px 200px;
+        }
+
+        /* Stars */
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: starTwinkle var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.1; transform: scale(0.8); }
+            50% { opacity: 0.9; transform: scale(1.3); box-shadow: 0 0 6px #ffd700; }
+        }
+
+        /* Floating Lanterns */
+        .lantern {
+            position: fixed;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatLantern var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+            opacity: 0.12;
+            font-size: var(--size);
+        }
+
+        @keyframes floatLantern {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-25px) rotate(3deg); }
+        }
+
+        /* Crescent Moon */
+        .crescent {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            z-index: 0;
+            pointer-events: none;
+            animation: moonGlow 4s ease-in-out infinite;
+        }
+
+        .crescent::before {
+            content: '';
+            position: absolute;
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            background: #ffd700;
+            box-shadow: 0 0 40px rgba(255,215,0,0.4), 0 0 80px rgba(255,215,0,0.2);
+        }
+
+        .crescent::after {
+            content: '';
+            position: absolute;
+            width: 65px; height: 65px;
+            border-radius: 50%;
+            background: #062a15;
+            top: -5px; left: 15px;
+        }
+
+        @keyframes moonGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        /* === MAIN CONTAINER === */
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 20px 16px 120px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* === LIQUID GLASS CARD === */
+        .glass-card {
+            position: relative;
+            background: rgba(255,255,255,0.07);
+            border: 1.5px solid rgba(255,255,255,0.15);
+            border-radius: 28px;
+            padding: 24px;
+            margin-bottom: 18px;
+            overflow: hidden;
+            box-shadow:
+                0 8px 32px rgba(0,0,0,0.3),
+                0 2px 8px rgba(0,0,0,0.2),
+                inset 0 1px 0 rgba(255,255,255,0.15),
+                inset 0 -1px 0 rgba(255,255,255,0.03);
+            backdrop-filter: blur(20px) saturate(1.5);
+            -webkit-backdrop-filter: blur(20px) saturate(1.5);
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 55%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+            border-radius: 28px 28px 50% 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glass-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* DARK GLASS VARIANT (stronger visibility) */
+        .glass-card-dark {
+            position: relative;
+            background: rgba(0,0,0,0.35);
+            border: 1.5px solid rgba(255,255,255,0.12);
+            border-radius: 28px;
+            padding: 24px;
+            margin-bottom: 18px;
+            overflow: hidden;
+            box-shadow:
+                0 8px 32px rgba(0,0,0,0.4),
+                0 2px 8px rgba(0,0,0,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.1),
+                inset 0 -1px 0 rgba(255,255,255,0.02);
+            backdrop-filter: blur(30px) saturate(1.4);
+            -webkit-backdrop-filter: blur(30px) saturate(1.4);
+        }
+
+        .glass-card-dark::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 100%);
+            border-radius: 28px 28px 50% 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glass-card-dark > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* === HEADER === */
+        .header {
+            text-align: center;
+            padding: 32px 20px 24px;
+            animation: headerDrop 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation-delay: 0.3s;
+        }
+
+        @keyframes headerDrop {
+            from { opacity: 0; transform: translateY(-50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .header-emoji {
+            font-size: 56px;
+            display: block;
+            margin-bottom: 10px;
+            animation: bounceIn 1s ease both 0.5s;
+            filter: drop-shadow(0 4px 15px rgba(255,215,0,0.3));
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .header h1 {
+            font-family: 'Amiri', serif;
+            font-size: 38px;
+            font-weight: 700;
+            color: #ffd700;
+            text-shadow: 0 0 30px rgba(255,215,0,0.4), 0 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+
+        .header .subtitle {
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.6);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        .header .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 22px;
+            color: rgba(255,215,0,0.5);
+            margin-top: 12px;
+        }
+
+        /* === PROMO BANNER === */
+        .promo {
+            text-align: center;
+            padding: 20px;
+            border: 1.5px solid rgba(255,215,0,0.2) !important;
+            animation: fadeUp 0.7s ease both 0.5s;
+        }
+
+        .promo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 50px;
+            background: rgba(255,215,0,0.15);
+            border: 1px solid rgba(255,215,0,0.3);
+            font-size: 12px;
+            font-weight: 700;
+            color: #ffd700;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            animation: shimmerBadge 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmerBadge {
+            0%, 100% { box-shadow: 0 0 8px rgba(255,215,0,0.15); }
+            50% { box-shadow: 0 0 25px rgba(255,215,0,0.35); }
+        }
+
+        .promo p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.7;
+        }
+
+        .promo strong { color: #ffd700; }
+
+        /* === CATEGORY === */
+        .category {
+            animation: fadeUp 0.7s ease both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(35px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cat-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .cat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,215,0,0.05));
+            border: 1px solid rgba(255,215,0,0.25);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            flex-shrink: 0;
+        }
+
+        .cat-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffd700;
+            text-shadow: 0 1px 6px rgba(255,215,0,0.2);
+        }
+
+        .cat-count {
+            font-size: 11px;
+            color: rgba(255,255,255,0.4);
+            font-weight: 400;
+        }
+
+        /* === MENU ITEMS === */
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.06);
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, transparent 100%);
+            border-radius: 18px 18px 50% 50%;
+            pointer-events: none;
+        }
+
+        .menu-item:hover {
+            background: rgba(255,255,255,0.12);
+            border-color: rgba(255,215,0,0.25);
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.2), 0 0 15px rgba(255,215,0,0.08);
+        }
+
+        .menu-item:active {
+            transform: scale(0.98);
+            transition-duration: 0.1s;
+        }
+
+        .menu-item.featured {
+            background: rgba(255,215,0,0.08);
+            border-color: rgba(255,215,0,0.18);
+        }
+
+        .item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .item-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.95);
+            line-height: 1.4;
+        }
+
+        .item-desc {
+            font-size: 11px;
+            color: rgba(255,255,255,0.4);
+            margin-top: 2px;
+        }
+
+        .item-price {
+            font-size: 16px;
+            font-weight: 800;
+            color: #ffd700;
+            padding-left: 14px;
+            white-space: nowrap;
+            text-shadow: 0 0 8px rgba(255,215,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .item-price small {
+            font-size: 10px;
+            font-weight: 500;
+            color: rgba(255,215,0,0.6);
+        }
+
+        /* === DIVIDER === */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 10px 0;
+            opacity: 0.35;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.5), transparent);
+        }
+
+        .divider span { font-size: 14px; color: #ffd700; }
+
+        /* === DELIVERY BADGE === */
+        .delivery {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px;
+            text-align: center;
+            border: 1.5px solid rgba(74,222,128,0.25) !important;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .delivery-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: #4ade80;
+            letter-spacing: 0.5px;
+        }
+
+        .delivery-icon {
+            font-size: 22px;
+        }
+
+        /* === CUSTOM ORDER === */
+        .custom-order {
+            text-align: center;
+            padding: 24px;
+            border: 1.5px dashed rgba(255,215,0,0.25) !important;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .custom-order .co-emoji {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .custom-order h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 6px;
+        }
+
+        .custom-order p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+        }
+
+        .custom-order strong { color: #ffd700; }
+
+        /* === LOCATION === */
+        .location {
+            text-align: center;
+            padding: 22px;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .location .loc-icon {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .location h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .location p {
+            font-size: 12px;
+            color: rgba(255,255,255,0.45);
+            margin-top: 4px;
+        }
+
+        /* === CTA SECTION === */
+        .cta {
+            text-align: center;
+            padding: 28px 24px;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .cta h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffd700;
+            margin-bottom: 6px;
+        }
+
+        .cta p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 20px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* === LIQUID GLASS BUTTONS === */
+        .btn-glass {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 28px;
+            border-radius: 22px;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+            background: rgba(255,255,255,0.1);
+            border: 1.5px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow:
+                0 6px 24px rgba(0,0,0,0.2),
+                inset 0 1px 0 rgba(255,255,255,0.2),
+                inset 0 -1px 0 rgba(255,255,255,0.03);
+        }
+
+        .btn-glass::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, transparent 100%);
+            border-radius: 22px 22px 50% 50%;
+            pointer-events: none;
+        }
+
+        .btn-glass:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 10px 36px rgba(0,0,0,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.25);
+        }
+
+        .btn-glass:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        /* WhatsApp Style */
+        .btn-whatsapp {
+            background: rgba(37,211,102,0.25);
+            border-color: rgba(37,211,102,0.4);
+            box-shadow:
+                0 6px 24px rgba(37,211,102,0.2),
+                inset 0 1px 0 rgba(255,255,255,0.15);
+        }
+
+        .btn-whatsapp:hover {
+            background: rgba(37,211,102,0.35);
+            border-color: rgba(37,211,102,0.5);
+            box-shadow:
+                0 10px 40px rgba(37,211,102,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        /* Gold Style */
+        .btn-gold-style {
+            background: rgba(255,215,0,0.15);
+            border-color: rgba(255,215,0,0.3);
+            box-shadow:
+                0 6px 24px rgba(255,215,0,0.1),
+                inset 0 1px 0 rgba(255,255,255,0.15);
+        }
+
+        .btn-gold-style:hover {
+            background: rgba(255,215,0,0.25);
+            border-color: rgba(255,215,0,0.4);
+            box-shadow:
+                0 10px 40px rgba(255,215,0,0.2),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .btn-icon { font-size: 20px; }
+
+        /* === FOOTER === */
+        .footer {
+            text-align: center;
+            padding: 30px 20px 10px;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .footer-ornament { font-size: 30px; margin-bottom: 10px; opacity: 0.5; }
+
+        .footer h4 {
+            font-family: 'Amiri', serif;
+            font-size: 22px;
+            color: rgba(255,215,0,0.5);
+        }
+
+        .footer p {
+            font-size: 11px;
+            color: rgba(255,255,255,0.25);
+            margin-top: 6px;
+        }
+
+        /* === RIPPLE === */
+        .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.25);
+            transform: scale(0);
+            animation: ripple 0.6s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* === PAGE LOADER === */
+        .loader-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #062a15;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loader-overlay.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-moon {
+            font-size: 70px;
+            animation: loaderPulse 1.2s ease-in-out infinite;
+        }
+
+        @keyframes loaderPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 10px rgba(255,215,0,0.3)); }
+            50% { transform: scale(1.15) rotate(5deg); filter: drop-shadow(0 0 25px rgba(255,215,0,0.6)); }
+        }
+
+        .loader-text {
+            font-family: 'Amiri', serif;
+            font-size: 22px;
+            color: #ffd700;
+            animation: loaderFade 1.2s ease-in-out infinite;
+        }
+
+        @keyframes loaderFade {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .loader-bar {
+            width: 120px;
+            height: 3px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .loader-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ffd700, #ffa500);
+            border-radius: 10px;
+            animation: loadFill 1.5s ease-in-out forwards;
+        }
+
+        @keyframes loadFill {
+            to { width: 100%; }
+        }
+
+        /* Animation delays for staggered categories */
+        .delay-1 { animation-delay: 0.5s; }
+        .delay-2 { animation-delay: 0.65s; }
+        .delay-3 { animation-delay: 0.8s; }
+        .delay-4 { animation-delay: 0.95s; }
+        .delay-5 { animation-delay: 1.1s; }
+        .delay-6 { animation-delay: 1.25s; }
+        .delay-7 { animation-delay: 1.4s; }
+        .delay-8 { animation-delay: 1.55s; }
+        .delay-9 { animation-delay: 1.7s; }
+        .delay-10 { animation-delay: 1.85s; }
+        .delay-11 { animation-delay: 2.0s; }
+
+        /* Responsive fine-tune */
+        @media (max-width: 400px) {
+            .header h1 { font-size: 30px; }
+            .glass-card, .glass-card-dark { padding: 18px; border-radius: 22px; }
+            .cat-title { font-size: 17px; }
+            .menu-item { padding: 12px 14px; }
+            .item-name { font-size: 13px; }
+            .item-price { font-size: 15px; }
+            .btn-glass { padding: 14px 20px; font-size: 14px; }
+            .crescent { width: 55px; height: 55px; top: 15px; right: 15px; }
+            .crescent::before { width: 55px; height: 55px; }
+            .crescent::after { width: 44px; height: 44px; top: -4px; left: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader-overlay" id="loader">
+    <div class="loader-moon">🌙</div>
+    <div class="loader-text">Menu Ramadhan</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- BACKGROUND -->
+<div class="bg-layer"></div>
+<div class="bg-mosque"></div>
+<div class="stars-container" id="starsContainer"></div>
+<div class="crescent"></div>
+
+<!-- MAIN CONTENT -->
+<div class="container" id="app">
+
+    <!-- HEADER -->
+    <div class="glass-card header delay-1">
+        <span class="header-emoji">🕌</span>
+        <h1>Menu Ramadhan</h1>
+        <div class="subtitle">✦ Spesial Buka Puasa ✦</div>
+        <div class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+    </div>
+
+    <!-- PROMO -->
+    <div class="glass-card-dark promo delay-2">
+        <div class="promo-badge">
+            <span>🌟</span> HADIR DI LAPAK KAMI <span>🌟</span>
+        </div>
+        <p>Menu <strong>takjil, camilan & makanan</strong> spesial Ramadhan<br>harga mulai <strong>Rp 1.000</strong> aja! 🤲</p>
+    </div>
+
+    <!-- ====== MINUMAN ====== -->
+    <div class="glass-card-dark category delay-3">
+        <div class="cat-header">
+            <div class="cat-icon">🥤</div>
+            <div>
+                <div class="cat-title">Minuman Segar</div>
+                <div class="cat-count">7 menu</div>
+            </div>
+        </div>
+        <div class="menu-list">
+            <div class="menu-item" data-name="Es Jelly Anggur & Strawberry" data-price="6K">
+                <div class="item-info"><div class="item-name">🍇 Es Jelly Anggur & Strawberry</div></div>
+                <div class="item-price">6K</div>
+            </div>
+            <div class="menu-item" data-name="Es Cao Jumbo" data-price="5K">
+                <div class="item-info"><div class="item-name">🧋 Es Cao Jumbo</div></div>
+                <div class="item-price">5K</div>
+            </div>
+            <div class="menu-item" data-name="Es Garbis" data-price="5K">
+                <div class="item-info"><div class="item-name">🍉 Es Garbis</div></div>
+                <div class="item-price">5K</div>
+            </div>
+            <div class="menu-item" data-name="Es Buah" data-price="5K">
+                <div class="item-info"><div class="item-name">🍓 Es Buah</div></div>
+                <div class="item-price">5K</div>
+            </div>
+            <div class="menu-item" data-name="Es Teh Jumbo" data-price="3K">
+                <div class="item-info"><div class="item-name">🍵 Es Teh Jumbo</div></div>
+                <div class="item-price">3K</div>
+            </div>
+            <div class="menu-item" data-name="Es Kopyor" data-price="5K">
+                <div class="item-info"><div class="item-name">🥥 Es Kopyor</div></div>
+                <div class="item-price">5K</div>
+            </div>
+            <div class="menu-item" data-name="Kolok" data-price="7K">
+                <div class="item-info"><div class="item-name">🥛 Kolok</div></div>
+                <div class="item-price">7K</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"><span>☪</span></div>
+
+    <!-- ====== ANEKA CAMILAN ====== -->
+    <div class="glass-card-dark category delay-4">
+        <div class="cat-header">
+            <div class="cat-icon">🍢</div>
+            <div>
+                <div class="cat-title">Aneka Camilan</div>
+                <div class="cat-count">9 menu</div>
+            </div>
+        </div>
+        <div class="menu-list">
+            <div class="menu-item" data-name="Tahu Isi" data-price="2K">
+                <div class="item-info"><div class="item-name">🫓 Tahu Isi</div></div>
+                <div class="item-price">2K</div>
+            </div>
+            <div class="menu-item" data-name="Tahu Bakso" data-price="2.5K">
+                <div class="item-info"><div class="item-name">🧆 Tahu Bakso</div></div>
+                <div class="item-price">2.5K</div>
+            </div>
+            <div class="menu-item" data-name="Sosis Bakar" data-price="5K">
+                <div class="item-info"><div class="item-name">🌭 Sosis Bakar</div></div>
+                <div class="item-price">5K</div>
+            </div>
+            <div class="menu-item" data-name="Pentol & Tahu" data-price="1K">
+                <div class="item-info"><div class="item-name">🍡 Pentol & Tahu</div></div>
+                <div class="item-price">1K</div>
+            </div>
+            <div class="menu-item" data-name="Martabak Ayam" data-price="2K">
+                <div class="item-info"><div class="item-name">🥟 Martabak Ayam</div></div>
+                <div class="item-price">2K</div>
+            </div>
+            <div class="menu-item" data-name="Risoles Mayo" data-price="3K">
+                <div class="item-info"><div class="item-name">🥠 Risoles Mayo</div></div>
+                <div class="item-price">3K</div>
+            </div>
+            <div class="menu-item" data-name="Risoles Ragout" data-price="3K">
+                <div class="item-info"><div class="item-name">🥠 Risoles Ragout</div></div>
+                <div class="item-price">3K</div>
+            </div>
+            <div class="menu-item" data-name="Kebab Mini" data-price="5K">
+                <div class="item-info"><div class="item-name">🌯 Kebab Mini</div></div>
+                <div class="item-price">5K</div>
+            </div>
+            <div class="menu-item" data-name="Spaghetti" data-price="5K">
+                <div class="item-info"><div class="item-name">🍝 Spaghetti</div></div>
+                <div class="item-price">5K</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"><span>✦</span></div>
+
+    <!-- ====== DIMSUM ====== -->
+    <div class="glass-card-dark category delay-5">
+        <div class="cat-header">
+            <div class="cat-icon">🥟</div>
+            <div>
+                <div class="cat-title">Dimsum ORI</div>
+                <div class="cat-count">3 varian</div>
+            </div>
+        </div>
+        <div class="menu-list">
+            <div class="menu-item featured" data-name="Dimsum Sosis" data-price="10K/3pcs">
+                <div class="item-info">
+                    <div class="item-name">🟡 Dimsum Sosis</div>
+                    <div class="item-desc">3 pcs per porsi</div>
+                </div>
+                <div class="item-price">10K <small>/3pcs</small></div>
+            </div>
+            <div class="menu-item featured" data-name="Dimsum Jamur" data-price="10K/3pcs">
+                <div class="item-info">
+                    <div class="item-name">🍄 Dimsum Jamur</div>
+                    <div class="item-desc">3 pcs per porsi</div>
+                </div>
+                <div class="item-price">10K <small>/3pcs</small></div>
+            </div>
+            <div class="menu-item featured" data-name="Dimsum Udang" data-price="10K/3pcs">
+                <div class="item-info">
+                    <div class="item-name">🦐 Dimsum Udang</div>
+                    <div class="item-desc">3 pcs per porsi</div>
+                </div>
+                <div class="item-price">10K <small>/3pcs</small></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"><span>☪</span></div>
+
+    <!-- ====== KUE & DESSERT ====== -->
+    <div class="glass-card-dark category delay-6">
+        <div class="cat-header">
+            <div class="cat-icon">🍰</div>
+            <div>
+                <div class="cat-title">Kue & Dessert</div>
+                <div class="cat-count">5 menu</div>
+            </div>
+        </div>
+        <div class="menu-list">
+            <div class="menu-item" data-name="Donat & Bomboloni" data-price="3K">
+                <div class="item-info"><div class="item-name">🍩 Donat & Bomboloni</div></div>
+                <div class="item-price">3K</div>
+            </div>
+            <div class="menu-item" data-name="Putu Ayu" data-price="3K">
+                <div class="item-info"><div class="item-name">🍵 Putu Ayu</div></div>
+                <div class="item-price">3K</div>
+            </div>
+            <div class="menu-item" data-name="Pisang Bakar / Pisang Keju" data-price="5K">
+                <div class="item-info"><div class="item-name">🍌 Pisang Bakar / Pisang Keju</div></div>
+                <div class="item-price">5K</div>
+            </div>
+            <div class="menu-item" data-name="Pudding Karakter" data-price="5K">
+                <div class="item-info"><div class="item-name">🍮 Pudding Karakter</div></div>
+                <div class="item-price">5K</div>
+            </div>
+            <div class="menu-item" data-name="Pudding Susu" data-price="3K">
+                <div class="item-info"><div class="item-name">🍮 Pudding Susu</div></div>
+                <div class="item-price">3K</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"><span>✦</span></div>
+
+    <!-- ====== MAKANAN BERAT ====== -->
+    <div class="glass-card-dark category delay-7">
+        <div class="cat-header">
+            <div class="cat-icon">🍗</div>
+            <div>
+                <div class="cat-title">Makanan Berat</div>
+                <div class="cat-count">3 menu</div>
+            </div>
+        </div>
+        <div class="menu-list">
+            <div class="menu-item featured" data-name="Ayam Bakar" data-price="6K">
+                <div class="item-info">
+                    <div class="item-name">🍗 Ayam Bakar</div>
+                    <div class="item-desc">Porsi reguler</div>
+                </div>
+                <div class="item-price">6K</div>
+            </div>
+            <div class="menu-item featured" data-name="Ayam Bakar Jumbo" data-price="10K">
+                <div class="item-info">
+                    <div class="item-name">🍗 Ayam Bakar Jumbo</div>
+                    <div class="item-desc">Porsi besar & puas!</div>
+                </div>
+                <div class="item-price">10K</div>
+            </div>
+            <div class="menu-item" data-name="Nasi Putih" data-price="3K">
+                <div class="item-info"><div class="item-name">🍚 Nasi Putih</div></div>
+                <div class="item-price">3K</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELIVERY -->
+    <div class="glass-card-dark delivery delay-8">
+        <span class="delivery-icon">🛵</span>
+        <span class="delivery-text">SIAP KIRIM & FREE ONGKIR!</span>
+        <span class="delivery-icon">💨</span>
+    </div>
+
+    <!-- CUSTOM ORDER -->
+    <div class="glass-card-dark custom-order delay-9">
+        <span class="co-emoji">🎂</span>
+        <h3>Terima Pesanan Spesial</h3>
+        <p>Kuker, Brownies & Aneka Macam<br><strong>Kue Lebaran</strong> 🌙</p>
+    </div>
+
+    <!-- LOCATION -->
+    <div class="glass-card location delay-10">
+        <span class="loc-icon">📍</span>
+        <h3>Jl. Margorejo Masjid 33D</h3>
+        <p>Hadir setiap hari selama bulan Ramadhan</p>
+    </div>
+
+    <!-- CTA -->
+    <div class="glass-card-dark cta delay-11">
+        <h3>Pesan Sekarang! 🤲</h3>
+        <p>Klik tombol di bawah untuk order langsung</p>
+        <div class="cta-buttons">
+            <a href="https://wa.me/6281938342249?text=Assalamualaikum%2C%20saya%20mau%20pesan%20Menu%20Ramadhan%20%F0%9F%8C%99" 
+               target="_blank" class="btn-glass btn-whatsapp" onclick="addRipple(event)">
+                <span class="btn-icon"><i class="fab fa-whatsapp"></i></span>
+                <span>Order via WhatsApp</span>
+            </a>
+            <a href="tel:+6281938342249" class="btn-glass btn-gold-style" onclick="addRipple(event)">
+                <span class="btn-icon">📞</span>
+                <span>Hubungi Langsung</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer delay-11">
+        <div class="footer-ornament">☪️</div>
+        <h4>Ramadhan Kareem</h4>
+        <p>Semoga berkah & diterima amal ibadahnya 🤲</p>
+    </div>
+
+</div>
+
+<script>
+    // === LOADER ===
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('loader').classList.add('hide');
+        }, 1800);
+    });
+
+    // === GENERATE STARS ===
+    (function() {
+        const container = document.getElementById('starsContainer');
+        for (let i = 0; i < 70; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = 1.5 + Math.random() * 3;
+            star.style.cssText = `
+                top: ${Math.random() * 70}%;
+                left: ${Math.random() * 100}%;
+                width: ${size}px;
+                height: ${size}px;
+                --duration: ${2 + Math.random() * 5}s;
+                --delay: ${Math.random() * 5}s;
+            `;
+            container.appendChild(star);
+        }
+    })();
+
+    // === GENERATE LANTERNS ===
+    (function() {
+        const icons = ['🏮','🕯️','✨','⭐'];
+        for (let i = 0; i < 6; i++) {
+            const el = document.createElement('div');
+            el.className = 'lantern';
+            el.textContent = icons[Math.floor(Math.random() * icons.length)];
+            el.style.cssText = `
+                top: ${10 + Math.random() * 60}%;
+                left: ${Math.random() * 90}%;
+                --duration: ${6 + Math.random() * 6}s;
+                --delay: ${Math.random() * 6}s;
+                --size: ${18 + Math.random() * 22}px;
+            `;
+            document.body.appendChild(el);
+        }
+    })();
+
+    // === SCROLL REVEAL ===
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.style.opacity = '1';
+                e.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+    document.querySelectorAll('.glass-card, .glass-card-dark, .divider, .footer').forEach(el => {
+        revealObserver.observe(el);
+    });
+
+    // === RIPPLE ===
+    function addRipple(e) {
+        const btn = e.currentTarget;
+        const rect = btn.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        const size = Math.max(rect.width, rect.height);
+        ripple.className = 'ripple-effect';
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 700);
+    }
+
+    // === MENU ITEM CLICK => ORDER VIA WA ===
+    document.querySelectorAll('.menu-item').forEach(item => {
+        item.addEventListener('click', function(e) {
+            const name = this.dataset.name;
+            const price = this.dataset.price;
+            const msg = `Assalamualaikum, saya mau pesan:\n\n📌 ${name}\n💰 Harga: Rp ${price}\n\nTerima kasih 🙏`;
+            window.open(`https://wa.me/6281938342249?text=${encodeURIComponent(msg)}`, '_blank');
+        });
+
+        // Touch feedback
+        item.addEventListener('touchstart', function() {
+            this.style.transform = 'scale(0.97)';
+            this.style.transition = 'transform 0.1s';
+        });
+        item.addEventListener('touchend', function() {
+            this.style.transform = '';
+            this.style.transition = 'transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+        });
+    });
+</script>
+</body>
+</html>
